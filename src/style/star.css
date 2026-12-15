@@ -1,0 +1,357 @@
+/* ==========================
+   GLOBAL STYLES
+========================== */
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Inter", "Segoe UI", sans-serif;
+	background: #3a54c87d;
+	color: #24233a;
+}
+
+/* ==========================
+   MAIN PAGE
+========================== */
+
+.rating-page {
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 30px 20px;
+}
+
+/* ==========================
+   RATING CARD
+========================== */
+
+.rating-card {
+	width: 100%;
+	max-width: 480px;
+	background: #ffffff;
+	padding: 40px;
+	border-radius: 22px;
+	box-shadow: 0 15px 45px rgba(43, 35, 83, 0.09);
+	text-align: center;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.rating-header {
+	margin-bottom: 30px;
+}
+
+.rating-header h1 {
+	font-size: 27px;
+	font-weight: 750;
+	margin: 0 0 10px;
+	color: #000000;
+}
+
+.rating-header p {
+	font-size: 14px;
+	color: #858585;
+	margin: 0;
+}
+
+.rating-display {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+	margin-top: 22px;
+}
+
+.rating-number {
+	font-size: 34px;
+	font-weight: 750;
+	color: #1631e0;
+}
+
+.rating-total {
+	font-size: 18px;
+	color: #aaa8ba;
+	font-weight: 400;
+}
+
+.rating-emoji {
+	font-size: 34px;
+	min-width: 40px;
+}
+
+/* ==========================
+   STARS
+========================== */
+
+.stars-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	margin: 25px 0 35px;
+}
+
+.star-button {
+	border: none;
+	background: transparent;
+	padding: 0;
+	font-size: 46px;
+	line-height: 1;
+	color: #dedde6;
+	cursor: pointer;
+	transition:
+		color 0.2s ease,
+		transform 0.2s ease;
+}
+
+.star-button:hover {
+	transform: scale(1.2);
+}
+
+.star-button.active {
+	color: #f5b82e;
+}
+
+.star-button:focus-visible {
+	outline: 2px solid #6554c0;
+	outline-offset: 5px;
+	border-radius: 4px;
+}
+
+/* ==========================
+   FEEDBACK TEXTAREA
+========================== */
+
+.feedback-container {
+	text-align: left;
+	margin-bottom: 25px;
+}
+
+.feedback-container label {
+	display: block;
+	font-size: 14px;
+	font-weight: 650;
+	color: #38364f;
+	margin-bottom: 10px;
+}
+
+.feedback-container label span {
+	color: #9997a9;
+	font-weight: 400;
+}
+
+.feedback-container textarea {
+	width: 100%;
+	min-height: 125px;
+	resize: vertical;
+	padding: 14px;
+	border: 1px solid #e2e0eb;
+	border-radius: 12px;
+	background: #faf9fd;
+	font-family: inherit;
+	font-size: 14px;
+	color: #38364f;
+	outline: none;
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.feedback-container textarea::placeholder {
+	color: #aaa8b8;
+}
+
+.feedback-container textarea:focus {
+	border-color: #7765cf;
+	box-shadow: 0 0 0 3px rgba(119, 101, 207, 0.12);
+}
+
+/* ==========================
+   SUBMIT BUTTON
+========================== */
+
+.submit-button {
+	width: 100%;
+	padding: 15px;
+	border: none;
+	border-radius: 12px;
+	background: #7865d7;
+	color: white;
+	font-size: 15px;
+	font-weight: 650;
+	cursor: pointer;
+	transition:
+		background 0.2s ease,
+		transform 0.2s ease;
+}
+
+.submit-button:hover:not(:disabled) {
+	background: #4322e5;
+	transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+	background: #6f6f70;
+	color: #e7e6eb;
+	cursor: not-allowed;
+}
+
+/* ==========================
+   MODAL OVERLAY
+========================== */
+
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	background: rgba(27, 24, 48, 0.55);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 20px;
+	backdrop-filter: blur(5px);
+}
+
+/* ==========================
+   SUCCESS MODAL
+========================== */
+
+.success-modal {
+	width: 100%;
+	max-width: 410px;
+	padding: 35px;
+	border-radius: 20px;
+	background: white;
+	text-align: center;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+	animation: modalAppear 0.3s ease;
+}
+
+.success-icon {
+	width: 60px;
+	height: 60px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 0 auto 20px;
+	border-radius: 50%;
+	background: #d8f4e2;
+	color: #20c765;
+	font-size: 30px;
+	font-weight: bold;
+}
+
+.success-modal h2 {
+	font-size: 22px;
+	color: #000000;
+	margin: 0 0 10px;
+}
+
+.modal-subtitle {
+	font-size: 14px;
+	color: #9290a3;
+	line-height: 1.6;
+	margin-bottom: 25px;
+}
+
+.modal-rating {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+	padding: 15px;
+	border-radius: 12px;
+	background: #f6f4fc;
+	color: #2f10de;
+	font-size: 25px;
+	font-weight: 700;
+}
+
+.submitted-feedback {
+	text-align: left;
+	margin-top: 20px;
+	padding: 15px;
+	border-radius: 12px;
+	background: #faf9fd;
+	overflow-wrap: anywhere;
+}
+
+.submitted-feedback h3 {
+	font-size: 13px;
+	margin: 0 0 8px;
+	color: #000000;
+}
+
+.submitted-feedback p {
+	font-size: 14px;
+	line-height: 1.6;
+	color: #000000;
+	margin: 0;
+	white-space: pre-wrap;
+}
+
+.modal-button {
+	width: 100%;
+	margin-top: 25px;
+	padding: 13px;
+	border: none;
+	border-radius: 10px;
+	background: #513eae;
+	color: white;
+	font-size: 14px;
+	font-weight: 650;
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+.modal-button:hover {
+	background: #2b00ff;
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+@keyframes modalAppear {
+	from {
+		opacity: 0;
+		transform: translateY(15px) scale(0.96);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+@media (max-width: 480px) {
+	.rating-card {
+		padding: 28px 22px;
+	}
+
+	.rating-header h1 {
+		font-size: 23px;
+	}
+
+	.star-button {
+		font-size: 39px;
+	}
+
+	.stars-container {
+		gap: 7px;
+	}
+
+	.success-modal {
+		padding: 28px 22px;
+	}
+}
